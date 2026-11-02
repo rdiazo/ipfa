@@ -1,0 +1,233 @@
+/* ==========================================================================
+   IPFA · Estilos complementarios
+   --------------------------------------------------------------------------
+   Tailwind cubre el 95% del diseño. Aquí solo va lo que no es práctico
+   expresar con utilidades: animaciones, patrones de fondo y estados.
+   ========================================================================== */
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* compensa la navbar fija */
+}
+
+body {
+  overflow-x: clip; /* evita scroll lateral por halos decorativos */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #b3e6c6;
+  color: #08241a;
+}
+
+:focus-visible {
+  outline: 2px solid #27995f;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Fondo con retícula sutil (hero / secciones) ---------- */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 29, 54, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 29, 54, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+}
+
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* ---------- Navbar al hacer scroll ---------- */
+#site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  box-shadow: 0 1px 0 rgba(15, 29, 54, 0.08);
+}
+
+.nav-link.is-active {
+  color: #16633e;
+}
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.25rem;
+  height: 2px;
+  border-radius: 2px;
+  background: #27995f;
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+/* ---------- Aparición al hacer scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Elementos flotantes del hero ---------- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-slow { animation: float 6s ease-in-out infinite; }
+.float-slower { animation: float 8s ease-in-out infinite 1s; }
+
+/* Punto "en vivo" */
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.6; }
+  80%, 100% { transform: scale(2.4); opacity: 0; }
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* ---------- Acordeón FAQ ---------- */
+.faq-item .faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+.faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
+}
+.faq-item.is-open .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* ---------- Formularios ---------- */
+.field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid #c8d4e8;
+  background: #fff;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.95rem;
+  color: #0f1d36;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field::placeholder { color: #9db1d3; }
+.field:focus {
+  outline: none;
+  border-color: #27995f;
+  box-shadow: 0 0 0 4px rgba(39, 153, 95, 0.15);
+}
+.field.is-invalid {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+}
+select.field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a679d' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 1rem;
+  padding-right: 2.5rem;
+}
+
+/* Pestañas (tabs) del bloque de registro */
+.tab-btn[aria-selected="true"] {
+  background: #fff;
+  color: #0f1d36;
+  box-shadow: 0 1px 2px rgba(15, 29, 54, 0.08), 0 4px 12px -4px rgba(15, 29, 54, 0.12);
+}
+
+/* Filtros de agenda */
+.filter-btn[aria-pressed="true"] {
+  background: #0f1d36;
+  color: #fff;
+  border-color: #0f1d36;
+}
+
+/* ---------- Toast ---------- */
+.toast { animation: toast-in 0.3s ease both; }
+.toast-out { animation: toast-out 0.35s ease both; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(10px); } }
+
+/* ==========================================================================
+   Tema oscuro (html.dark)
+   Las utilidades de Tailwind usan variantes dark:; aquí solo se ajustan las
+   piezas definidas en este archivo.
+   ========================================================================== */
+html.dark { color-scheme: dark; }
+
+.dark ::selection { background: #1a7c4b; color: #fff; }
+
+.dark .bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+.dark #site-header.is-scrolled {
+  background: rgba(8, 18, 37, 0.85);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.dark .nav-link.is-active { color: #80d2a3; }
+
+.dark .field {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e4eaf4;
+}
+.dark .field::placeholder { color: #6b87b8; }
+.dark select.field option { background: #0f1d36; color: #e4eaf4; }
+.dark input[type="date"].field::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.6; }
+
+.dark .tab-btn[aria-selected="true"] {
+  background: #1b2c4d;
+  color: #fff;
+  box-shadow: none;
+}
+
+.dark .filter-btn[aria-pressed="true"] {
+  background: #1a7c4b;
+  border-color: #1a7c4b;
+}
+
+.dark .shadow-soft,
+.dark .shadow-lift {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Mapa con tonos oscuros */
+.dark iframe[title^="Mapa"] { filter: invert(0.9) hue-rotate(180deg) saturate(0.6); }
+
+/* Transición suave al cambiar de tema */
+html.theme-transition,
+html.theme-transition * {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease !important;
+}
+
+/* ---------- Accesibilidad: menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .float-slow, .float-slower, .live-dot::after { animation: none; }
+}

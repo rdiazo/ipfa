@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPFA · Formación Odontológica Avanzada en Venezuela</title>
+  <meta name="description" content="Instituto Profesional de Formación Académica (IPFA): diplomados, cursos y jornadas de odontología con conferencistas de clase mundial en Maracay, Venezuela." />
+  <meta name="theme-color" content="#0f1d36" />
+
+  <!-- Open Graph (vista previa al compartir en WhatsApp / redes) -->
+  <meta property="og:title" content="IPFA · Formación Odontológica Avanzada" />
+  <meta property="og:description" content="Diplomados, cursos y jornadas con expertos internacionales. Maracay, Venezuela." />
+  <meta property="og:image" content="assets/img/logo-ipfa.jpg" />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="assets/img/logo-ipfa.jpg" />
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (Play CDN) + tokens de diseño. Ver README para compilar en producción -->
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <!-- Aplica el tema guardado antes de pintar (evita parpadeo). Lógica completa en components/theme.js -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("ipfa-theme"); } catch (e) {}
+      if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
+</head>
+
+<body class="bg-white dark:bg-navy-950 font-sans text-navy-800 dark:text-navy-100">
+
+  <!-- Enlace de accesibilidad -->
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">Saltar al contenido</a>
+
+  <!-- =====================================================================
+       NAVBAR
+       ===================================================================== -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <nav class="mx-auto flex h-[4.5rem] max-w-site items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Principal">
+      <!-- Logo -->
+      <a href="#inicio" class="flex items-center gap-3" aria-label="IPFA, ir al inicio">
+        <img src="assets/img/logo-ipfa.jpg" alt="" class="h-10 w-10 rounded-full object-cover ring-1 ring-navy-100 dark:ring-white/10" />
+        <span class="leading-tight">
+          <span class="block font-display text-lg font-extrabold tracking-tight text-navy-900 dark:text-white">IPFA</span>
+          <span class="hidden text-[11px] font-medium uppercase tracking-[0.14em] text-navy-400 sm:block">Formación Odontológica</span>
+        </span>
+      </a>
+
+      <!-- Enlaces (escritorio) -->
+      <ul class="hidden items-center gap-1 lg:flex" data-nav-links>
+        <li><a href="#nosotros" class="nav-link relative rounded-lg px-3 py-2 text-sm font-medium text-navy-600 dark:text-navy-200 transition hover:text-navy-900 dark:hover:text-white">Nosotros</a></li>
+        <li><a href="#formacion" class="nav-link relative rounded-lg px-3 py-2 text-sm font-medium text-navy-600 dark:text-navy-200 transition hover:text-navy-900 dark:hover:text-white">Formación</a></li>
+        <li><a href="#agenda" class="nav-link relative rounded-lg px-3 py-2 text-sm font-medium text-navy-600 dark:text-navy-200 transition hover:text-navy-900 dark:hover:text-white">Agenda</a></li>
+        <li><a href="#expertos" class="nav-link relative rounded-lg px-3 py-2 text-sm font-medium text-navy-600 dark:text-navy-200 transition hover:text-navy-900 dark:hover:text-white">Expertos</a></li>
+        <li><a href="#inscripcion" class="nav-link relative rounded-lg px-3 py-2 text-sm font-medium text-navy-600 dark:text-navy-200 transition hover:text-navy-900 dark:hover:text-white">Inscripción y pagos</a></li>
+        <li><a href="#contacto" class="nav-link relative rounded-lg px-3 py-2 text-sm font-medium text-navy-600 dark:text-navy-200 transition hover:text-navy-900 dark:hover:text-white">Contacto</a></li>
+      </ul>
+
+      <!-- CTAs -->
+      <div class="flex items-center gap-2">
+        <a data-wa="Hola IPFA, quisiera información sobre sus programas." target="_blank" rel="noopener"
+           class="hidden items-center gap-2 rounded-full border border-navy-200 dark:border-white/15 px-4 py-2 text-sm font-semibold text-navy-800 dark:text-navy-100 transition hover:border-brand-500 hover:text-brand-700 dark:hover:text-brand-300 md:inline-flex">
+          <span data-icon="whatsapp" data-icon-class="h-4 w-4 text-brand-600 dark:text-brand-400"></span> WhatsApp
+        </a>
+        <!-- Botón claro / oscuro (components/theme.js) -->
+        <button type="button" data-theme-toggle aria-label="Cambiar a modo oscuro" title="Cambiar tema"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-navy-200 dark:border-white/15 text-navy-700 dark:text-navy-100 transition hover:border-brand-500 hover:text-brand-700 dark:hover:text-brand-300">
+          <span data-icon="moon" data-icon-class="h-5 w-5 dark:hidden"></span>
+          <span data-icon="sun" data-icon-class="hidden h-5 w-5 dark:block"></span>
+        </button>
+        <a href="#inscripcion" class="inline-flex items-center gap-2 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-soft transition hover:bg-brand-700 sm:px-5">
+          Inscríbete
+        </a>
+        <button type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-full text-navy-800 dark:text-navy-100 hover:bg-navy-50 dark:hover:bg-white/5 lg:hidden"
+                aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menú" data-menu-toggle>
+          <span data-icon="menu" data-icon-class="h-6 w-6"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menú móvil -->
+    <div id="mobile-menu" class="hidden border-t border-navy-100 dark:border-white/10 bg-white/95 dark:bg-navy-950/95 backdrop-blur lg:hidden">
+      <ul class="mx-auto flex max-w-site flex-col gap-1 px-4 py-4 sm:px-6">
+        <li><a href="#nosotros" class="block rounded-lg px-3 py-3 font-medium text-navy-800 dark:text-navy-100 hover:bg-navy-50 dark:hover:bg-white/5">Nosotros</a></li>
+        <li><a href="#formacion" class="block rounded-lg px-3 py-3 font-medium text-navy-800 dark:text-navy-100 hover:bg-navy-50 dark:hover:bg-white/5">Formación</a></li>
+        <li><a href="#agenda" class="block rounded-lg px-3 py-3 font-medium text-navy-800 dark:text-navy-100 hover:bg-navy-50 dark:hover:bg-white/5">Agenda</a></li>
+        <li><a href="#expertos" class="block rounded-lg px-3 py-3 font-medium text-navy-800 dark:text-navy-100 hover:bg-navy-50 dark:hover:bg-white/5">Expertos</a></li>
+        <li><a href="#inscripcion" class="block rounded-lg px-3 py-3 font-medium text-navy-800 dark:text-navy-100 hover:bg-navy-50 dark:hover:bg-white/5">Inscripción y pagos</a></li>
+        <li><a href="#contacto" class="block rounded-lg px-3 py-3 font-medium text-navy-800 dark:text-navy-100 hover:bg-navy-50 dark:hover:bg-white/5">Contacto</a></li>
+        <li class="pt-2">
+          <a data-wa="Hola IPFA, quisiera información sobre sus programas." target="_blank" rel="noopener"
+             class="flex items-center justify-center gap-2 rounded-full border border-navy-200 dark:border-white/15 px-4 py-3 font-semibold text-navy-800 dark:text-navy-100">
+            <span data-icon="whatsapp" data-icon-class="h-5 w-5 text-brand-600 dark:text-brand-400"></span> Escríbenos por WhatsApp
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================================================================
+         HERO
+         =================================================================== -->
+    <section id="inicio" class="relative overflow-hidden pb-20 pt-32 sm:pt-36 lg:pb-28 lg:pt-40">
+      <div class="bg-grid pointer-events-none absolute inset-0 -z-10"></div>
+      <div class="pointer-events-none absolute -right-40 -top-40 -z-10 h-[32rem] w-[32rem] rounded-full bg-brand-100/60 dark:bg-brand-500/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -left-32 top-1/2 -z-10 h-80 w-80 rounded-full bg-navy-100/60 dark:bg-navy-700/20 blur-3xl"></div>
+
+      <div class="mx-auto grid max-w-site items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+        <!-- Texto -->
+        <div class="lg:col-span-6 xl:col-span-7">
+          <p class="reveal inline-flex items-center gap-2 rounded-full border border-brand-200 dark:border-brand-500/30 bg-brand-50 dark:bg-brand-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-brand-700 dark:text-brand-300">
+            <span class="live-dot relative h-2 w-2 rounded-full bg-brand-500"></span>
+            <span>Inscripciones abiertas<span class="hidden sm:inline"> · <span data-bind="nextEventShort">Agenda 2027</span></span></span>
+          </p>
+
+          <h1 class="reveal mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-navy-950 dark:text-white sm:text-5xl xl:text-6xl" style="--reveal-delay:80ms">
+            Formación odontológica de nivel internacional,
+            <span class="relative whitespace-nowrap text-brand-600 dark:text-brand-400">
+              en Venezuela.
+              <svg class="absolute -bottom-2 left-0 h-3 w-full text-brand-200" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9c40-6 120-8 196-3" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+            </span>
+          </h1>
+
+          <p class="reveal mt-6 max-w-xl text-lg leading-relaxed text-navy-500 dark:text-navy-300" style="--reveal-delay:160ms">
+            Diplomados, cursos y jornadas clínicas con conferencistas de clase mundial.
+            Desde <span data-bind="brand.founded">2012</span> impulsamos la carrera de odontólogos, especialistas y estudiantes desde Maracay, Aragua.
+          </p>
+
+          <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row" style="--reveal-delay:240ms">
+            <a href="#inscripcion" class="group inline-flex items-center justify-center gap-2 rounded-full bg-navy-900 px-7 py-4 text-base font-semibold text-white shadow-lift transition hover:bg-navy-800 dark:bg-brand-600 dark:hover:bg-brand-500">
+              Inscríbete ahora
+              <span data-icon="arrowRight" data-icon-class="h-5 w-5 transition group-hover:translate-x-1"></span>
+            </a>
+            <a href="#agenda" class="inline-flex items-center justify-center gap-2 rounded-full border border-navy-200 dark:border-white/15 bg-white dark:bg-navy-900 px-7 py-4 text-base font-semibold text-navy-800 dark:text-navy-100 transition hover:border-navy-300 hover:bg-navy-50 dark:hover:bg-white/5">
+              Ver próximos eventos
+            </a>
+          </div>
+
+          <!-- Señales de confianza -->
+          <ul class="reveal mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-navy-500 dark:text-navy-300" style="--reveal-delay:320ms">
+            <li class="flex items-center gap-2"><span data-icon="award" data-icon-class="h-5 w-5 text-brand-600 dark:text-brand-400"></span>Certificación IPFA</li>
+            <li class="flex items-center gap-2"><span data-icon="globe" data-icon-class="h-5 w-5 text-brand-600 dark:text-brand-400"></span>Ponentes internacionales</li>
+            <li class="flex items-center gap-2"><span data-icon="users" data-icon-class="h-5 w-5 text-brand-600 dark:text-brand-400"></span>Cupos limitados</li>
+          </ul>
+        </div>
+
+        <!-- Visual -->
+        <div class="reveal relative lg:col-span-6 xl:col-span-5" style="--reveal-delay:200ms">
+          <div class="relative mx-auto max-w-md lg:max-w-none">
+            <!-- Tarjeta principal -->
+            <div class="relative overflow-hidden rounded-[2rem] bg-navy-900 p-8 shadow-lift dark:ring-1 dark:ring-white/10 sm:p-10">
+              <div class="bg-grid-dark absolute inset-0"></div>
+              <div class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-500/30 blur-3xl"></div>
+              <div class="relative">
+                <div class="flex items-center gap-3 pr-16 sm:pr-20">
+                  <span class="text-xs font-semibold uppercase tracking-[0.16em] text-navy-300">Próximo evento</span>
+                  <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white" data-bind="nextEvent.type">Jornada</span>
+                </div>
+                <h2 class="mt-5 font-display text-2xl font-bold leading-snug text-white sm:text-[1.7rem]" data-bind="nextEvent.title">Jornada Internacional</h2>
+                <p class="mt-2 text-sm text-navy-300" data-bind="nextEvent.speaker"></p>
+
+                <!-- Cuenta regresiva -->
+                <div class="mt-8 grid grid-cols-4 gap-2 sm:gap-3" data-countdown>
+                  <div class="rounded-2xl bg-white/[0.06] px-2 py-3 text-center ring-1 ring-white/10"><span class="block font-display text-2xl font-bold text-white sm:text-3xl" data-cd="d">00</span><span class="text-[11px] uppercase tracking-wider text-navy-300">Días</span></div>
+                  <div class="rounded-2xl bg-white/[0.06] px-2 py-3 text-center ring-1 ring-white/10"><span class="block font-display text-2xl font-bold text-white sm:text-3xl" data-cd="h">00</span><span class="text-[11px] uppercase tracking-wider text-navy-300">Horas</span></div>
+                  <div class="rounded-2xl bg-white/[0.06] px-2 py-3 text-center ring-1 ring-white/10"><span class="block font-display text-2xl font-bold text-white sm:text-3xl" data-cd="m">00</span><span class="text-[11px] uppercase tracking-wider text-navy-300">Min</span></div>
+                  <div class="rounded-2xl bg-white/[0.06] px-2 py-3 text-center ring-1 ring-white/10"><span class="block font-display text-2xl font-bold text-white sm:text-3xl" data-cd="s">00</span><span class="text-[11px] uppercase tracking-wider text-navy-300">Seg</span></div>
+                </div>
+
+                <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-navy-200">
+                  <span class="flex items-center gap-2"><span data-icon="calendar" data-icon-class="h-4 w-4 text-brand-400"></span><span data-bind="nextEvent.dateLong"></span></span>
+                  <span class="flex items-center gap-2"><span data-icon="pin" data-icon-class="h-4 w-4 text-brand-400"></span><span data-bind="nextEvent.location"></span></span>
+                </div>
+
+                <button type="button" data-reserve-next class="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-6 py-3.5 font-semibold text-white transition hover:bg-brand-400">
+                  Reservar mi cupo
+                  <span data-icon="arrowRight" data-icon-class="h-4 w-4"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Sello flotante -->
+            <div class="float-slow absolute -right-4 -top-10 hidden rounded-3xl bg-white dark:bg-navy-900 p-2 shadow-lift ring-1 ring-navy-100 dark:ring-white/10 sm:block lg:-right-6">
+              <img src="assets/img/logo-ipfa.jpg" alt="Sello del Instituto Profesional de Formación Académica, fundado en 2012" class="h-24 w-24 rounded-2xl object-cover" />
+            </div>
+
+            <!-- Chip de cupos -->
+            <div class="float-slower absolute -bottom-6 -right-3 flex items-center gap-3 rounded-2xl bg-white dark:bg-navy-900 px-4 py-3 shadow-lift ring-1 ring-navy-100 dark:ring-white/10 sm:-right-8">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400"><span data-icon="users" data-icon-class="h-5 w-5"></span></span>
+              <span class="leading-tight">
+                <span class="block text-xs text-navy-400">Cupos disponibles</span>
+                <span class="block font-display text-lg font-bold text-navy-900 dark:text-white" data-bind="nextEvent.seatsLeft">—</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CIFRAS (franja de autoridad)
+         =================================================================== -->
+    <section aria-label="IPFA en cifras" class="border-y border-navy-100 dark:border-white/10 bg-navy-50/40 dark:bg-navy-900/40">
+      <dl class="mx-auto grid max-w-site grid-cols-2 divide-navy-100 dark:divide-white/10 px-4 sm:px-6 lg:grid-cols-4 lg:divide-x lg:px-8">
+        <div class="reveal px-4 py-8 text-center">
+          <dt class="text-sm text-navy-500 dark:text-navy-300">Años formando profesionales</dt>
+          <dd class="mt-1 font-display text-4xl font-extrabold tracking-tight text-navy-900 dark:text-white" data-bind="stats.years">+10</dd>
+        </div>
+        <div class="reveal px-4 py-8 text-center" style="--reveal-delay:80ms">
+          <dt class="text-sm text-navy-500 dark:text-navy-300">Áreas de formación</dt>
+          <dd class="mt-1 font-display text-4xl font-extrabold tracking-tight text-navy-900 dark:text-white" data-bind="stats.areas">6</dd>
+        </div>
+        <div class="reveal px-4 py-8 text-center" style="--reveal-delay:160ms">
+          <dt class="text-sm text-navy-500 dark:text-navy-300">Próximos eventos</dt>
+          <dd class="mt-1 font-display text-4xl font-extrabold tracking-tight text-navy-900 dark:text-white" data-bind="stats.upcoming">4</dd>
+        </div>
+        <div class="reveal px-4 py-8 text-center" style="--reveal-delay:240ms">
+          <dt class="text-sm text-navy-500 dark:text-navy-300">Ponentes de trayectoria</dt>
+          <dd class="mt-1 font-display text-4xl font-extrabold tracking-tight text-brand-600 dark:text-brand-400">Mundial</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ===================================================================
+         NOSOTROS
+         =================================================================== -->
+    <section id="nosotros" class="py-24 lg:py-32">
+      <div class="mx-auto grid max-w-site gap-16 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
+        <div>
+          <p class="reveal text-sm font-semibold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400">Quiénes somos</p>
+          <h2 class="reveal mt-3 font-display text-3xl font-bold tracking-tight text-navy-950 dark:text-white sm:text-4xl">Un instituto creado por y para la odontología venezolana.</h2>
+          <p class="reveal mt-6 text-lg leading-relaxed text-navy-500 dark:text-navy-300">
+            El <strong class="font-semibold text-navy-800 dark:text-navy-100">Instituto Profesional de Formación Académica (IPFA)</strong> nace en Maracay en
+            <span data-bind="brand.founded">2012</span> con un propósito claro: acercar a los profesionales de la salud
+            dental la formación de vanguardia que antes solo era posible fuera del país.
+          </p>
+          <p class="reveal mt-4 leading-relaxed text-navy-500 dark:text-navy-300">
+            Reunimos a referentes nacionales e internacionales en programas que combinan ciencia, práctica clínica supervisada y una comunidad
+            que acompaña tu crecimiento profesional.
+          </p>
+
+          <ul class="mt-10 grid gap-4 sm:grid-cols-3">
+            <li class="reveal rounded-2xl border border-navy-100 dark:border-white/10 p-5">
+              <span data-icon="award" data-icon-class="h-6 w-6 text-brand-600 dark:text-brand-400"></span>
+              <h3 class="mt-3 font-display font-semibold text-navy-900 dark:text-white">Excelencia académica</h3>
+              <p class="mt-1 text-sm text-navy-500 dark:text-navy-300">Contenidos actualizados y basados en evidencia.</p>
+            </li>
+            <li class="reveal rounded-2xl border border-navy-100 dark:border-white/10 p-5" style="--reveal-delay:80ms">
+              <span data-icon="tooth" data-icon-class="h-6 w-6 text-brand-600 dark:text-brand-400"></span>
+              <h3 class="mt-3 font-display font-semibold text-navy-900 dark:text-white">Enfoque clínico</h3>
+              <p class="mt-1 text-sm text-navy-500 dark:text-navy-300">Talleres hands-on y casos reales.</p>
+            </li>
+            <li class="reveal rounded-2xl border border-navy-100 dark:border-white/10 p-5" style="--reveal-delay:160ms">
+              <span data-icon="globe" data-icon-class="h-6 w-6 text-brand-600 dark:text-brand-400"></span>
+              <h3 class="mt-3 font-display font-semibold text-navy-900 dark:text-white">Red internacional</h3>
+              <p class="mt-1 text-sm text-navy-500 dark:text-navy-300">Ponentes de Latinoamérica y Europa.</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Bloque visual: misión -->
+        <div class="reveal relative">
+          <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-50 via-white to-navy-50 dark:from-brand-500/10 dark:via-navy-900 dark:to-navy-900 p-10 ring-1 ring-navy-100 dark:ring-white/10 sm:p-14">
+            <div class="bg-grid absolute inset-0 opacity-70"></div>
+            <div class="relative flex flex-col items-center text-center">
+              <img src="assets/img/logo-ipfa.jpg" alt="" class="h-40 w-40 rounded-full object-cover shadow-lift ring-8 ring-white" />
+              <blockquote class="mt-10">
+                <p class="font-display text-xl font-semibold leading-relaxed text-navy-900 dark:text-white sm:text-2xl">
+                  “Formar profesionales capaces de ofrecer una odontología de excelencia, ética y humana.”
+                </p>
+                <footer class="mt-4 text-sm font-medium uppercase tracking-[0.14em] text-brand-700 dark:text-brand-300">Nuestra misión</footer>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FORMACIÓN (áreas)  →  renderizado por components/programs.js
+         =================================================================== -->
+    <section id="formacion" class="bg-navy-50/50 dark:bg-navy-900/40 py-24 lg:py-32">
+      <div class="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="reveal text-sm font-semibold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400">Especialidades</p>
+          <h2 class="reveal mt-3 font-display text-3xl font-bold tracking-tight text-navy-950 dark:text-white sm:text-4xl">Áreas de formación</h2>
+          <p class="reveal mt-4 text-lg text-navy-500 dark:text-navy-300">Programas diseñados para cada etapa de tu carrera: desde tus primeros pasos hasta la especialización clínica.</p>
+        </div>
+
+        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-render="programs"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         AGENDA (próximos eventos)  →  components/events.js
+         =================================================================== -->
+    <section id="agenda" class="py-24 lg:py-32">
+      <div class="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-2xl">
+            <p class="reveal text-sm font-semibold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400">Agenda académica</p>
+            <h2 class="reveal mt-3 font-display text-3xl font-bold tracking-tight text-navy-950 dark:text-white sm:text-4xl">Próximos eventos</h2>
+            <p class="reveal mt-4 text-lg text-navy-500 dark:text-navy-300">Reserva con anticipación: los cupos son limitados para garantizar la calidad de la práctica.</p>
+          </div>
+          <div class="reveal flex flex-wrap gap-2" role="group" aria-label="Filtrar eventos" data-render="event-filters"></div>
+        </div>
+
+        <div class="mt-12 grid gap-5 lg:grid-cols-2" data-render="events"></div>
+
+        <p class="reveal mt-10 text-center text-navy-500 dark:text-navy-300">
+          ¿No encuentras lo que buscas?
+          <a data-wa="Hola IPFA, quisiera saber sobre próximos eventos y cursos." target="_blank" rel="noopener" class="font-semibold text-brand-700 dark:text-brand-300 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-600">Consúltanos por WhatsApp</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         EXPERTOS  →  components/speakers.js
+         =================================================================== -->
+    <section id="expertos" class="relative overflow-hidden bg-navy-950 py-24 dark:border-y dark:border-white/5 dark:bg-black/30 text-white lg:py-32">
+      <div class="bg-grid-dark absolute inset-0"></div>
+      <div class="absolute left-1/2 top-0 h-80 w-[48rem] -translate-x-1/2 rounded-full bg-brand-500/20 blur-3xl"></div>
+
+      <div class="relative mx-auto max-w-site px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="reveal text-sm font-semibold uppercase tracking-[0.16em] text-brand-400">Conferencistas</p>
+          <h2 class="reveal mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">Expertos de clase mundial</h2>
+          <p class="reveal mt-4 text-lg text-navy-300">Aprende directamente de quienes escriben los libros que estudias.</p>
+        </div>
+
+        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-render="speakers"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TRAYECTORIA (eventos realizados)  →  components/timeline.js
+         =================================================================== -->
+    <section id="trayectoria" class="py-24 lg:py-32">
+      <div class="mx-auto grid max-w-site gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="lg:col-span-4">
+          <div class="lg:sticky lg:top-28">
+            <p class="reveal text-sm font-semibold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400">Trayectoria</p>
+            <h2 class="reveal mt-3 font-display text-3xl font-bold tracking-tight text-navy-950 dark:text-white sm:text-4xl">Eventos realizados</h2>
+            <p class="reveal mt-4 text-lg text-navy-500 dark:text-navy-300">Más de una década construyendo encuentros académicos que marcan la diferencia.</p>
+          </div>
+        </div>
+        <ol class="relative border-l border-navy-100 dark:border-white/10 lg:col-span-8" data-render="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         INSCRIPCIÓN + PAGOS  →  components/payments.js, components/forms.js
+         =================================================================== -->
+    <section id="inscripcion" class="bg-navy-50/50 dark:bg-navy-900/40 py-24 lg:py-32">
+      <div class="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="reveal text-sm font-semibold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400">Inscripción</p>
+          <h2 class="reveal mt-3 font-display text-3xl font-bold tracking-tight text-navy-950 dark:text-white sm:text-4xl">Reserva tu cupo en 3 pasos</h2>
+        </div>
+
+        <!-- Pasos -->
+        <ol class="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-3">
+          <li class="reveal flex items-start gap-4 rounded-2xl bg-white dark:bg-navy-900 p-5 shadow-soft ring-1 ring-navy-100 dark:ring-white/10">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy-900 dark:bg-white/10 font-display text-sm font-bold text-white">1</span>
+            <span><strong class="block font-display text-navy-900 dark:text-white">Inscríbete</strong><span class="text-sm text-navy-500 dark:text-navy-300">Envía tus datos y el evento de interés.</span></span>
+          </li>
+          <li class="reveal flex items-start gap-4 rounded-2xl bg-white dark:bg-navy-900 p-5 shadow-soft ring-1 ring-navy-100 dark:ring-white/10" style="--reveal-delay:80ms">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy-900 dark:bg-white/10 font-display text-sm font-bold text-white">2</span>
+            <span><strong class="block font-display text-navy-900 dark:text-white">Realiza tu pago</strong><span class="text-sm text-navy-500 dark:text-navy-300">Transferencia, Pago Móvil o divisas.</span></span>
+          </li>
+          <li class="reveal flex items-start gap-4 rounded-2xl bg-white dark:bg-navy-900 p-5 shadow-soft ring-1 ring-navy-100 dark:ring-white/10" style="--reveal-delay:160ms">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-600 font-display text-sm font-bold text-white">3</span>
+            <span><strong class="block font-display text-navy-900 dark:text-white">Registra el pago</strong><span class="text-sm text-navy-500 dark:text-navy-300">Validamos y confirmamos tu cupo.</span></span>
+          </li>
+        </ol>
+
+        <div class="mt-14 grid gap-8 lg:grid-cols-12">
+          <!-- Datos de pago -->
+          <aside id="pagos" class="min-w-0 lg:col-span-5">
+            <div class="reveal rounded-3xl bg-navy-900 p-7 text-white shadow-lift dark:ring-1 dark:ring-white/10 sm:p-8">
+              <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/20 text-brand-300"><span data-icon="shield" data-icon-class="h-6 w-6"></span></span>
+                <div>
+                  <h3 class="font-display text-xl font-bold">Datos para el pago</h3>
+                  <p class="text-sm text-navy-300">Toca un dato para copiarlo.</p>
+                </div>
+              </div>
+
+              <div class="mt-7 space-y-4" data-render="payments"></div>
+
+              <div class="mt-7 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                <p class="text-sm text-navy-200">¿Dudas con tu pago o necesitas un plan en cuotas?</p>
+                <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+                  <a data-wa="Hola IPFA, necesito soporte con mi pago." target="_blank" rel="noopener"
+                     class="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-400">
+                    <span data-icon="whatsapp" data-icon-class="h-4 w-4"></span> Soporte WhatsApp
+                  </a>
+                  <a data-mail="Soporte de pago" class="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/20 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+                    <span data-icon="mail" data-icon-class="h-4 w-4"></span> Correo
+                  </a>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Formularios con pestañas -->
+          <div class="reveal min-w-0 lg:col-span-7">
+            <div class="rounded-3xl bg-white dark:bg-navy-900 p-6 shadow-soft ring-1 ring-navy-100 dark:ring-white/10 sm:p-8">
+              <div class="inline-flex w-full rounded-full bg-navy-50 dark:bg-white/5 p-1 sm:w-auto" role="tablist" aria-label="Tipo de registro">
+                <button type="button" role="tab" id="tab-enroll" aria-controls="panel-enroll" aria-selected="true"
+                        class="tab-btn flex-1 rounded-full px-5 py-2.5 text-sm font-semibold text-navy-500 dark:text-navy-300 transition sm:flex-none">Inscripción</button>
+                <button type="button" role="tab" id="tab-payment" aria-controls="panel-payment" aria-selected="false"
+                        class="tab-btn flex-1 rounded-full px-5 py-2.5 text-sm font-semibold text-navy-500 dark:text-navy-300 transition sm:flex-none">Registrar pago</button>
+              </div>
+
+              <!-- Panel: Inscripción -->
+              <form id="panel-enroll" role="tabpanel" aria-labelledby="tab-enroll" class="mt-7" data-form="enroll" novalidate>
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div class="sm:col-span-2">
+                    <label for="en-name" class="mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-100">Nombre y apellido</label>
+                    <input id="en-name" name="nombre" type="text" autocomplete="name" required class="field" placeholder="Ej. María Pérez" />
+                  </div>
+                  <div>
+                    <label for="en-email" class="mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-100">Correo electrónico</label>
+                    <input id="en-email" name="correo" type="email" autocomplete="email" required class="field" placeholder="tucorreo@ejemplo.com" />
+                  </div>
+                  <div>
+                    <label for="en-phone" class="mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-100">Teléfono / WhatsApp</label>
+                    <input id="en-phone" name="telefono" type="tel" autocomplete="tel" required class="field" placeholder="0414-000.00.00" />
+                  </div>
+                  <div>
+                    <label for="en-profile" class="mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-100">Perfil</label>
+                    <select id="en-profile" name="perfil" required class="field">
+                      <option value="">Selecciona…</option>
+                      <option>Odontólogo(a) general</option>
+                      <option>Especialista</option>
+                      <option>Estudiante de odontología</option>
+                      <option>Bachiller</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="en-event" class="mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-100">Evento de interés</label>
+                    <select id="en-event" name="evento" required class="field" data-event-select></select>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label for="en-msg" class="mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-100">Mensaje <span class="font-normal text-navy-400">(opcional)</span></label>
+                    <textarea id="en-msg" name="mensaje" rows="3" class="field resize-none" placeholder="Cuéntanos qué te interesa saber"></textarea>
+                  </div>
+
+                  <fieldset class="sm:col-span-2">
+                    <legend class="mb-2 text-sm font-medium text-navy-700 dark:text-navy-100">¿Por dónde enviamos tu solicitud?</legend>
+                    <div class="grid grid-cols-2 gap-3">
+                      <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-navy-200 dark:border-white/15 px-4 py-3 text-sm font-medium has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50">
+                        <input type="radio" name="canal" value="whatsapp" checked class="accent-brand-600" />
+                        <span data-icon="whatsapp" data-icon-class="h-4 w-4 text-brand-600 dark:text-brand-400"></span> WhatsApp
+                      </label>
+                      <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-navy-200 dark:border-white/15 px-4 py-3 text-sm font-medium has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50">
+                        <input type="radio" name="canal" value="correo" class="accent-brand-600" />
+                        <span data-icon="mail" data-icon-class="h-4 w-4 text-navy-500 dark:text-navy-300"></span> Correo
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <label class="flex items-start gap-3 text-sm text-navy-500 dark:text-navy-300 sm:col-span-2">
+                    <input type="checkbox" name="consentimiento" required class="mt-0.5 h-4 w-4 accent-brand-600" />
+                    Acepto que el IPFA me contacte con información sobre este y otros programas.
+                  </label>
+                </div>
+
+                <button type="submit" class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-4 font-semibold text-white shadow-soft transition hover:bg-brand-700">
+                  Enviar inscripción
+                  <span data-icon="arrowRight" data-icon-class="h-5 w-5"></span>
+                </button>
+              </form>
+
+              <!-- Panel: Registro de pago -->
+              <form id="panel-payment" role="tabpanel" aria-labelledby="tab-payment" class="mt-7 hidden" data-form="payment" novalidate>
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="pa-name" class="mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-100">Nombre y apellido</label>
+                    <input id="pa-name" name="nombre" type="text" autocomplete="name" required class="field" />
+                  </div>
+                  <div>
+                    <label for="pa-id" class="mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-100">Cédula</label>
+                    <input id="pa-id" name="cedula" type="text" inputmode="numeric" required class="field" placeholder="V-00000000" />
+                  </div>
+                  <div>
+                    <label for="pa-email" class="mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-100">Correo electrónico</label>
+                    <input id="pa-email" name="correo" type="email" autocomplete="email" required class="field" />
+                  </div>
+                  <div>
+                    <label for="pa-phone" class="mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-100">Teléfono</label>
+                    <input id="pa-phone" name="telefono" type="tel" autocomplete="tel" required class="field" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label for="pa-event" class="mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-100">Evento pagado</label>
+                    <select id="pa-event" name="evento" required class="field" data-event-select></select>
+                  </div>
+                  <div>
+                    <label for="pa-method" class="mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-100">Método de pago</label>
+                    <select id="pa-method" name="metodo" required class="field" data-method-select></select>
+                  </div>
+                  <div>
+                    <label for="pa-bank" class="mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-100">Banco de origen</label>
+                    <input id="pa-bank" name="banco_origen" type="text" class="field" placeholder="Ej. Mercantil" />
+                  </div>
+                  <div>
+                    <label for="pa-ref" class="mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-100">N.º de referencia</label>
+                    <input id="pa-ref" name="referencia" type="text" required class="field" />
+                  </div>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label for="pa-amount" class="mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-100">Monto</label>
+                      <input id="pa-amount" name="monto" type="text" inputmode="decimal" required class="field" />
+                    </div>
+                    <div>
+                      <label for="pa-date" class="mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-100">Fecha</label>
+                      <input id="pa-date" name="fecha" type="date" required class="field" />
+                    </div>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label for="pa-file" class="mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-100">Comprobante <span class="font-normal text-navy-400">(imagen o PDF)</span></label>
+                    <label for="pa-file" class="flex cursor-pointer items-center gap-4 rounded-xl border border-dashed border-navy-200 dark:border-white/15 px-4 py-4 text-sm text-navy-500 dark:text-navy-300 transition hover:border-brand-500 hover:bg-brand-50/50">
+                      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy-50 dark:bg-white/5 text-navy-500 dark:text-navy-300"><span data-icon="upload" data-icon-class="h-5 w-5"></span></span>
+                      <span data-file-label>Selecciona el archivo. Si envías por WhatsApp, adjúntalo en el chat.</span>
+                    </label>
+                    <input id="pa-file" name="comprobante" type="file" accept="image/*,.pdf" class="sr-only" />
+                  </div>
+                </div>
+
+                <button type="submit" class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-navy-900 px-6 py-4 font-semibold text-white shadow-soft transition hover:bg-navy-800 dark:bg-brand-600 dark:hover:bg-brand-500">
+                  Registrar pago
+                  <span data-icon="check" data-icon-class="h-5 w-5"></span>
+                </button>
+                <p class="mt-3 flex items-center justify-center gap-2 text-center text-xs text-navy-400">
+                  <span data-icon="shield" data-icon-class="h-4 w-4"></span> Tus datos se usan solo para validar tu inscripción.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FAQ  →  components/faq.js
+         =================================================================== -->
+    <section id="faq" class="py-24 lg:py-32">
+      <div class="mx-auto grid max-w-site gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="lg:col-span-4">
+          <p class="reveal text-sm font-semibold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400">FAQ</p>
+          <h2 class="reveal mt-3 font-display text-3xl font-bold tracking-tight text-navy-950 dark:text-white sm:text-4xl">Preguntas frecuentes</h2>
+          <p class="reveal mt-4 text-navy-500 dark:text-navy-300">¿Tienes otra duda? Estamos a un mensaje de distancia.</p>
+          <a data-wa="Hola IPFA, tengo una pregunta." target="_blank" rel="noopener"
+             class="reveal mt-6 inline-flex items-center gap-2 rounded-full border border-navy-200 dark:border-white/15 px-5 py-3 text-sm font-semibold text-navy-800 dark:text-navy-100 transition hover:border-brand-500 hover:text-brand-700 dark:hover:text-brand-300">
+            <span data-icon="whatsapp" data-icon-class="h-4 w-4 text-brand-600 dark:text-brand-400"></span> Preguntar por WhatsApp
+          </a>
+        </div>
+        <div class="divide-y divide-navy-100 dark:divide-white/10 border-y border-navy-100 dark:border-white/10 lg:col-span-8" data-render="faq"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         UBICACIÓN Y CONTACTO
+         =================================================================== -->
+    <section id="contacto" class="pb-24 lg:pb-32">
+      <div class="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
+        <div class="reveal grid overflow-hidden rounded-[2rem] bg-white dark:bg-navy-900 shadow-soft ring-1 ring-navy-100 dark:ring-white/10 lg:grid-cols-5">
+          <div class="p-8 sm:p-10 lg:col-span-2">
+            <p class="text-sm font-semibold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400">Ubicación</p>
+            <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-navy-950 dark:text-white">Visítanos en Maracay</h2>
+
+            <ul class="mt-8 space-y-5">
+              <li class="flex gap-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400"><span data-icon="pin" data-icon-class="h-5 w-5"></span></span>
+                <span><span class="block text-sm text-navy-400">Dirección</span><a data-href="contact.mapLink" target="_blank" rel="noopener" class="font-medium text-navy-900 dark:text-white hover:text-brand-700 dark:hover:text-brand-300" data-bind="contact.address"></a></span>
+              </li>
+              <li class="flex gap-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400"><span data-icon="whatsapp" data-icon-class="h-5 w-5"></span></span>
+                <span><span class="block text-sm text-navy-400">WhatsApp</span><a data-wa="Hola IPFA" target="_blank" rel="noopener" class="font-medium text-navy-900 dark:text-white hover:text-brand-700 dark:hover:text-brand-300" data-bind="contact.whatsappDisplay"></a></span>
+              </li>
+              <li class="flex gap-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400"><span data-icon="mail" data-icon-class="h-5 w-5"></span></span>
+                <span><span class="block text-sm text-navy-400">Correo</span><a data-mail="" class="font-medium text-navy-900 dark:text-white hover:text-brand-700 dark:hover:text-brand-300" data-bind="contact.email"></a></span>
+              </li>
+              <li class="flex gap-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400"><span data-icon="clock" data-icon-class="h-5 w-5"></span></span>
+                <span><span class="block text-sm text-navy-400">Horario de atención</span><span class="font-medium text-navy-900 dark:text-white" data-bind="contact.schedule"></span></span>
+              </li>
+            </ul>
+          </div>
+          <div class="min-h-[22rem] bg-navy-50 dark:bg-white/5 lg:col-span-3">
+            <iframe data-src="contact.mapEmbed" title="Mapa de ubicación del IPFA en Maracay" class="h-full min-h-[22rem] w-full border-0 grayscale-[30%]" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA final -->
+    <section class="pb-24 lg:pb-32">
+      <div class="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
+        <div class="reveal relative overflow-hidden rounded-[2rem] bg-brand-700 px-6 py-14 text-center sm:px-12 sm:py-16">
+          <div class="bg-grid-dark absolute inset-0"></div>
+          <div class="relative mx-auto max-w-2xl">
+            <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Da el siguiente paso en tu carrera.</h2>
+            <p class="mt-4 text-lg text-brand-100">Los cupos se asignan por orden de pago. Asegura el tuyo hoy.</p>
+            <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <a href="#inscripcion" class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 font-semibold text-brand-800 transition hover:bg-brand-50">Inscribirme</a>
+              <a data-wa="Hola IPFA, quisiera información sobre sus programas." target="_blank" rel="noopener"
+                 class="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-7 py-4 font-semibold text-white transition hover:bg-white/10">
+                <span data-icon="whatsapp" data-icon-class="h-5 w-5"></span> Hablar con un asesor
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="bg-navy-950 text-navy-300 dark:border-t dark:border-white/5 dark:bg-black/30">
+    <div class="mx-auto grid max-w-site gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-12 lg:px-8">
+      <div class="lg:col-span-5">
+        <div class="flex items-center gap-3">
+          <img src="assets/img/logo-ipfa.jpg" alt="" class="h-12 w-12 rounded-full object-cover" />
+          <div>
+            <p class="font-display text-lg font-extrabold text-white">IPFA</p>
+            <p class="text-xs text-navy-400" data-bind="brand.fullName"></p>
+          </div>
+        </div>
+        <p class="mt-6 max-w-sm text-sm leading-relaxed">Formación odontológica avanzada con conferencistas nacionales e internacionales. Maracay, Aragua, Venezuela.</p>
+        <div class="mt-6 flex gap-2" data-render="social"></div>
+      </div>
+
+      <nav class="lg:col-span-3" aria-label="Pie de página">
+        <p class="font-display text-sm font-semibold text-white">Navegación</p>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li><a href="#nosotros" class="hover:text-white">Quiénes somos</a></li>
+          <li><a href="#formacion" class="hover:text-white">Áreas de formación</a></li>
+          <li><a href="#agenda" class="hover:text-white">Próximos eventos</a></li>
+          <li><a href="#trayectoria" class="hover:text-white">Eventos realizados</a></li>
+          <li><a href="#pagos" class="hover:text-white">Pagos</a></li>
+        </ul>
+      </nav>
+
+      <div class="lg:col-span-4">
+        <p class="font-display text-sm font-semibold text-white">Contacto</p>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li class="flex items-center gap-3"><span data-icon="pin" data-icon-class="h-4 w-4 text-brand-400"></span><span data-bind="contact.address"></span></li>
+          <li class="flex items-center gap-3"><span data-icon="phone" data-icon-class="h-4 w-4 text-brand-400"></span><span data-bind="contact.phone"></span></li>
+          <li class="flex items-center gap-3"><span data-icon="whatsapp" data-icon-class="h-4 w-4 text-brand-400"></span><a data-wa="Hola IPFA" target="_blank" rel="noopener" class="hover:text-white" data-bind="contact.whatsappDisplay"></a></li>
+          <li class="flex items-center gap-3"><span data-icon="mail" data-icon-class="h-4 w-4 text-brand-400"></span><a data-mail="" class="hover:text-white" data-bind="contact.email"></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="mx-auto flex max-w-site flex-col gap-2 px-4 py-6 text-xs text-navy-400 sm:flex-row sm:justify-between sm:px-6 lg:px-8">
+        <p>© <span data-bind="year"></span> <span data-bind="brand.fullName"></span> Todos los derechos reservados.</p>
+        <p>Maracay · Aragua · Venezuela</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a data-wa="Hola IPFA, quisiera información." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"
+     class="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lift transition hover:scale-105">
+    <span data-icon="whatsapp" data-icon-class="h-7 w-7"></span>
+  </a>
+
+  <!-- Contenedor de notificaciones -->
+  <div id="toast-root" class="pointer-events-none fixed bottom-24 left-1/2 z-[60] flex -translate-x-1/2 flex-col items-center gap-2" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       SCRIPTS (orden importa: config → datos → utilidades → componentes → main)
+       ===================================================================== -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data/programs.js"></script>
+  <script src="assets/js/data/events.js"></script>
+  <script src="assets/js/data/speakers.js"></script>
+  <script src="assets/js/data/faq.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/components/bindings.js"></script>
+  <script src="assets/js/components/theme.js"></script>
+  <script src="assets/js/components/navbar.js"></script>
+  <script src="assets/js/components/programs.js"></script>
+  <script src="assets/js/components/events.js"></script>
+  <script src="assets/js/components/speakers.js"></script>
+  <script src="assets/js/components/timeline.js"></script>
+  <script src="assets/js/components/payments.js"></script>
+  <script src="assets/js/components/faq.js"></script>
+  <script src="assets/js/components/forms.js"></script>
+  <script src="assets/js/components/reveal.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
