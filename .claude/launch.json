@@ -4,8 +4,22 @@
     {
       "name": "ipfa",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "5517"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5517"
+      ],
       "port": 5517,
+      "autoPort": false
+    },
+    {
+      "name": "servipos",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "C:/Users/Roberto D/Desktop/servipos2019/tools/dev_server.py",
+        "5520"
+      ],
+      "port": 5520,
       "autoPort": false
     }
   ]

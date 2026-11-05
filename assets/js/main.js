@@ -4,7 +4,7 @@
    Orden de arranque:
      1. Componentes que generan HTML a partir de los datos
      2. Bindings (hidrata textos, enlaces e íconos, incluido el HTML generado)
-     3. Comportamientos (navbar, formularios, animaciones)
+     3. Comportamientos (tema, navbar, animaciones)
    Para añadir una sección nueva: crea components/mi-seccion.js con un
    init(), inclúyelo en index.html y agrégalo a la lista correspondiente.
    ========================================================================== */
@@ -12,8 +12,8 @@
   "use strict";
   const c = IPFA.components;
 
-  const renderers = [c.programs, c.events, c.speakers, c.timeline, c.payments, c.faq];
-  const behaviors = [c.theme, c.navbar, c.forms, c.reveal];
+  const renderers = [c.programs, c.events, c.speakers, c.timeline, c.faq];
+  const behaviors = [c.theme, c.navbar, c.reveal];
 
   function boot() {
     renderers.forEach((m) => m.init());

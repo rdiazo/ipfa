@@ -17,7 +17,7 @@ assets/
   img/logo-ipfa.jpg         Sello institucional
   js/
     tailwind.config.js      Tokens de diseño: colores brand/navy, tipografías, sombras
-    config.js               ⭐ Contacto, WhatsApp, redes, datos bancarios, endpoint de formularios
+    config.js               ⭐ Contacto, WhatsApp, correo, mapa y redes sociales
     data/
       programs.js           Áreas de formación
       events.js             Próximos eventos + eventos realizados
@@ -33,7 +33,6 @@ assets/
 | Quiero…                              | Edito…                                  |
 |--------------------------------------|-----------------------------------------|
 | Cambiar WhatsApp, correo, dirección  | `assets/js/config.js` → `contact`       |
-| Cambiar datos bancarios / Pago Móvil | `assets/js/config.js` → `payments`      |
 | Publicar un nuevo evento             | `assets/js/data/events.js` → `upcoming` |
 | Añadir un conferencista con foto     | `data/speakers.js` (`photo: "assets/img/speakers/x.jpg"`) |
 | Cambiar colores de marca             | `assets/js/tailwind.config.js`          |
@@ -41,11 +40,10 @@ assets/
 
 Los eventos pasados de fecha desaparecen solos de la agenda; el más próximo alimenta la cuenta regresiva del Hero.
 
-## Formularios
+## Inscripciones
 
-Sin backend, **Inscripción** y **Registrar pago** abren WhatsApp (o el correo) con el mensaje ya redactado.
-Para guardar los registros, coloca una URL en `config.forms.endpoint` (Formspree, Google Apps Script, API propia):
-se enviará un `POST multipart/form-data` con todos los campos, el campo `tipo` (`enroll` | `payment`) y el comprobante adjunto.
+La página no tiene formularios: las inscripciones y los pagos se gestionan por WhatsApp.
+Cada botón "Reservar cupo" abre el chat con el nombre y la fecha del evento ya escritos.
 
 ## Producción
 
@@ -61,4 +59,4 @@ npx tailwindcss -i ./assets/css/tailwind.input.css -o ./assets/css/tailwind.css 
 ## Pendiente antes de publicar
 
 Todos los valores marcados `TODO` en `config.js` y el contenido de `data/` son de ejemplo:
-número de WhatsApp, correo, RIF, cuentas, fechas, cupos, biografías y eventos realizados.
+teléfono fijo, dirección, redes sociales, fechas, cupos, biografías y eventos realizados.

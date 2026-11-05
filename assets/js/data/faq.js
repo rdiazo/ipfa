@@ -10,11 +10,11 @@ window.IPFA.faq = [
   },
   {
     q: "¿Cómo reservo mi cupo?",
-    a: "Completa el formulario de inscripción. Te contactaremos por WhatsApp o correo para confirmar disponibilidad. El cupo queda asegurado al registrar tu pago.",
+    a: "Toca \"Reservar cupo\" en el evento que te interesa o escríbenos por WhatsApp. Te confirmaremos la disponibilidad y los datos de pago. El cupo queda asegurado al validar tu pago.",
   },
   {
     q: "¿Qué métodos de pago aceptan?",
-    a: "Transferencia bancaria, Pago Móvil y divisas. Después de pagar, registra el comprobante en la sección de Pagos para validarlo.",
+    a: "Transferencia bancaria, Pago Móvil y divisas. Los datos de pago te los enviamos por WhatsApp; luego nos compartes el comprobante por el mismo chat.",
   },
   {
     q: "¿Entregan certificado?",

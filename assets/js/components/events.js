@@ -17,6 +17,11 @@ window.IPFA.components = window.IPFA.components || {};
       .sort((a, b) => parseDate(a.date) - parseDate(b.date));
   }
 
+  /** Mensaje de WhatsApp para reservar cupo en un evento. */
+  function reserveMessage(e) {
+    return `Hola IPFA, quiero reservar mi cupo en: ${e.title} (${formatDate(e.date)}).`;
+  }
+
   /* ---------- Tarjeta ---------- */
   function card(e) {
     const d = parseDate(e.date);
@@ -58,10 +63,10 @@ window.IPFA.components = window.IPFA.components || {};
           </div>
 
           <div class="mt-6 flex flex-wrap items-center gap-3">
-            <button type="button" data-reserve="${escapeHTML(e.id)}"
-                    class="inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700">
+            <a data-wa="${escapeHTML(reserveMessage(e))}" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700">
               Reservar cupo ${icon("arrowRight", "h-4 w-4")}
-            </button>
+            </a>
             <a data-wa="Hola IPFA, quisiera más información sobre: ${escapeHTML(e.title)} (${formatDate(e.date)})." target="_blank" rel="noopener"
                class="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-navy-700 dark:text-navy-100 transition hover:bg-navy-50 dark:hover:bg-white/5">
               ${icon("whatsapp", "h-4 w-4 text-brand-600 dark:text-brand-400")} Consultar
@@ -126,6 +131,10 @@ window.IPFA.components = window.IPFA.components || {};
     }
     renderFilters(list);
     initCountdown(list[0]);
+
+    // "Reservar mi cupo" del Hero → WhatsApp con el evento más próximo (lo hidrata bindings.js)
+    const heroReserve = $("[data-reserve-next]");
+    if (heroReserve && list[0]) heroReserve.dataset.wa = reserveMessage(list[0]);
   }
 
   IPFA.components.events = { init, upcoming };

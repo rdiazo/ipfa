@@ -119,43 +119,6 @@ body {
   transform: rotate(180deg);
 }
 
-/* ---------- Formularios ---------- */
-.field {
-  width: 100%;
-  border-radius: 0.75rem;
-  border: 1px solid #c8d4e8;
-  background: #fff;
-  padding: 0.75rem 0.95rem;
-  font-size: 0.95rem;
-  color: #0f1d36;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.field::placeholder { color: #9db1d3; }
-.field:focus {
-  outline: none;
-  border-color: #27995f;
-  box-shadow: 0 0 0 4px rgba(39, 153, 95, 0.15);
-}
-.field.is-invalid {
-  border-color: #dc2626;
-  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
-}
-select.field {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a679d' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.85rem center;
-  background-size: 1rem;
-  padding-right: 2.5rem;
-}
-
-/* Pestañas (tabs) del bloque de registro */
-.tab-btn[aria-selected="true"] {
-  background: #fff;
-  color: #0f1d36;
-  box-shadow: 0 1px 2px rgba(15, 29, 54, 0.08), 0 4px 12px -4px rgba(15, 29, 54, 0.12);
-}
-
 /* Filtros de agenda */
 .filter-btn[aria-pressed="true"] {
   background: #0f1d36;
@@ -190,21 +153,6 @@ html.dark { color-scheme: dark; }
 }
 
 .dark .nav-link.is-active { color: #80d2a3; }
-
-.dark .field {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #e4eaf4;
-}
-.dark .field::placeholder { color: #6b87b8; }
-.dark select.field option { background: #0f1d36; color: #e4eaf4; }
-.dark input[type="date"].field::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.6; }
-
-.dark .tab-btn[aria-selected="true"] {
-  background: #1b2c4d;
-  color: #fff;
-  box-shadow: none;
-}
 
 .dark .filter-btn[aria-pressed="true"] {
   background: #1a7c4b;
